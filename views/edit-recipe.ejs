@@ -1,0 +1,50 @@
+<% layout('layout') %>
+
+<h1>Edit Recipe</h1>
+<div class="form-container">
+  <form id="recipeForm" action="/recipes/<%= recipe.id %>?_method=PUT" method="POST" novalidate>
+    <div class="mb-3">
+      <label for="dishName" class="form-label">Dish Name</label>
+      <input type="text" class="form-control" id="dishName" name="dishName" value="<%= recipe.dishName %>" readonly>
+    </div>
+    <div class="mb-3">
+      <label for="ingredients" class="form-label">Ingredients (comma-separated)</label>
+      <textarea class="form-control" id="ingredients" name="ingredients" rows="3" required><%= recipe.ingredients %></textarea>
+      <div class="invalid-feedback">Ingredients are required.</div>
+    </div>
+    <div class="mb-3">
+      <label for="cookingTime" class="form-label">Cooking Time (minutes)</label>
+      <input type="number" class="form-control" id="cookingTime" name="cookingTime" value="<%= recipe.cookingTime %>" min="1" required>
+      <div class="invalid-feedback">Cooking time must be a positive number.</div>
+    </div>
+    <div class="mb-3">
+      <label for="difficulty" class="form-label">Difficulty</label>
+      <select class="form-select" id="difficulty" name="difficulty" required>
+        <option value="Easy" <%= recipe.difficulty === 'Easy' ? 'selected' : '' %>>Easy</option>
+        <option value="Medium" <%= recipe.difficulty === 'Medium' ? 'selected' : '' %>>Medium</option>
+        <option value="Hard" <%= recipe.difficulty === 'Hard' ? 'selected' : '' %>>Hard</option>
+      </select>
+      <div class="invalid-feedback">Please select a difficulty level.</div>
+    </div>
+    <div class="mb-3">
+      <label for="instructions" class="form-label">Instructions</label>
+      <textarea class="form-control" id="instructions" name="instructions" rows="5" required><%= recipe.instructions %></textarea>
+      <div class="invalid-feedback">Instructions are required.</div>
+    </div>
+    <button type="submit" class="btn btn-primary">Update Recipe</button>
+  </form>
+</div>
+
+<script>
+(function () {
+  'use strict'
+  const form = document.getElementById('recipeForm')
+  form.addEventListener('submit', function (event) {
+    if (!form.checkValidity()) {
+      event.preventDefault()
+      event.stopPropagation()
+    }
+    form.classList.add('was-validated')
+  }, false)
+})()
+</script>

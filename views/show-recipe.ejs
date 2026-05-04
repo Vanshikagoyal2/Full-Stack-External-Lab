@@ -1,0 +1,17 @@
+<% layout('layout') %>
+
+<div class="recipe-detail">
+  <h1><%= recipe.dishName %></h1>
+  <p><strong>Ingredients:</strong> <%= recipe.ingredients %></p>
+  <p><strong>Cooking Time:</strong> <%= recipe.cookingTime %> minutes</p>
+  <p><strong>Difficulty:</strong> <%= recipe.difficulty %></p>
+  <p><strong>Instructions:</strong> <%= recipe.instructions %></p>
+  <p><strong>By:</strong> <%= recipe.user.fullName %></p>
+</div>
+<% if (currentUser && recipe.user.id === currentUser.id) { %>
+  <a href="/recipes/<%= recipe.id %>/edit" class="btn btn-warning">Edit</a>
+  <form action="/recipes/<%= recipe.id %>?_method=DELETE" method="POST" style="display:inline;">
+    <button type="submit" class="btn btn-danger">Delete</button>
+  </form>
+<% } %>
+<a href="/recipes" class="btn btn-secondary">Back to Recipes</a>
